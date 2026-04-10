@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAXMAR - Máximo Mérito Académico</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #00a859, #ffffff, #ff6a00);
+    text-align: center;
+}
+
+header {
+    background: #00a859;
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    margin: 0;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+button {
+    background: #ff6a00;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #cc5500;
+}
+
+#avatar {
+    width: 150px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+footer {
+    margin-top: 20px;
+    padding: 10px;
+    background: #00a859;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏆 PROYECTO MAXMAR</h1>
+    <p>Máximo Mérito Académico y Rendimiento</p>
+</header>
+
+<div class="container">
+
+    <!-- AVATAR -->
+    <div class="card">
+        <h2>🤖 Tu guía MAXMAR</h2>
+        <img id="avatar" src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+        <p id="mensaje">Hola 👋 soy MAX, tu asistente motivador</p>
+        <button onclick="hablar()">Escuchar mensaje</button>
+    </div>
+
+    <!-- OBJETIVO -->
+    <div class="card">
+        <h2>🎯 Objetivo</h2>
+        <p>Motivar a los estudiantes a alcanzar la excelencia mediante metas, esfuerzo y reconocimiento.</p>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="card">
+        <h2>🏅 Categorías</h2>
+        <p>✔ Académico</p>
+        <p>✔ Progreso</p>
+        <p>✔ Integral</p>
+        <p>✔ Talento</p>
+    </div>
+
+    <!-- RANKING -->
+    <div class="card">
+        <h2>📊 Ranking (Ejemplo)</h2>
+        <p>🥇 Juan - 95 pts</p>
+        <p>🥈 María - 90 pts</p>
+        <p>🥉 Carlos - 88 pts</p>
+    </div>
+
+    <!-- QR -->
+    <div class="card">
+        <h2>📱 Acceso rápido</h2>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=MAXMAR" />
+    </div>
+
+</div>
+
+<footer>
+    <p>MAXMAR © 2026 - Proyecto Educativo</p>
+</footer>
+
+<script>
+function hablar() {
+    const mensaje = "Bienvenido a MAXMAR. Tu esfuerzo te llevará al éxito. ¡Tú puedes lograrlo!";
+    document.getElementById("mensaje").innerText = mensaje;
+
+    const voz = new SpeechSynthesisUtterance(mensaje);
+    voz.lang = "es-ES";
+    speechSynthesis.speak(voz);
+}
+</script>
+
+</body>
+</html>
